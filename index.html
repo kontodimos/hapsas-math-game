@@ -365,7 +365,11 @@ const BAD=['Χα χα! Ξέφυγα!','Ωπ! Λάθος, φεύγω!','Μπλι�
 
 /* ---------- sound + music ---------- */
 let ac=null,mg=null,mTimer=null,mStep=0,mNext=0;
-function audio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+const VOX={};let voxLoading=false;
+function loadVox(){if(!ac||voxLoading)return;voxLoading=true;['poseidon','seagull'].forEach(k=>fetch('voice/'+k+'.wav').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((res,rej)=>ac.decodeAudioData(b,res,rej))).then(buf=>{VOX[k]=buf}).catch(()=>{}))}
+function audio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();loadVox()}catch(e){}
+ // phones only allow the built-in voice after a tap: unlock it once with a silent line
+ try{if(!audio.sp&&'speechSynthesis' in window){audio.sp=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
 function tone(f1,f2,d,type='sine',v=.18,at=0){if(!sfxOn||!ac)return;try{const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
 function noise(d,v=.2,at=0,fq=1200){if(!sfxOn||!ac)return;try{const t=ac.currentTime+at,b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=fq;g.gain.value=v;s.connect(f).connect(g).connect(ac.destination);s.start(t)}catch(e){}}
 const sfx={
@@ -449,7 +453,13 @@ let bag=[];
 const nextVis=()=>{if(!bag.length)bag=['pos','dol','gul'].sort(()=>Math.random()-.5);return bag.pop()};
 function speak(t,pitch){
  if(!sfxOn||!('speechSynthesis' in window))return;
- try{const v=speechSynthesis.getVoices().find(v=>/^el/i.test(v.lang));if(!v)return;const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.pitch=pitch;u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+ try{const v=speechSynthesis.getVoices().find(v=>/^el/i.test(v.lang)),u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.lang='el-GR';u.pitch=pitch;u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+// recorded Greek voice files; the phone's own voice is the backup
+function playVox(k,t,pitch){
+ if(!sfxOn)return;
+ if(VOX[k]&&ac){try{const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=1.5;s.buffer=VOX[k];s.connect(g).connect(ac.destination);s.start();return}catch(e){}}
+ speak(t,pitch);
 }
 try{speechSynthesis.getVoices()}catch(e){}
 const duck=on=>{try{if(mg)mg.gain.setTargetAtTime(on?.015:.06,ac.currentTime,.2)}catch(e){}};
@@ -464,7 +474,7 @@ async function visitor(tok){
   await anim(vis,[{transform:T(0,h*.9),opacity:1},{transform:T(0,-h*.22),opacity:1,offset:.75},{transform:T(0,-h*.15),opacity:1}],1000,'cubic-bezier(.3,.7,.4,1)');
   if(tok!==S.tok)return;
   show('<span class="msg" style="font-size:1.3em">Μπράβο Γιώργο!</span>','Ο Ποσειδώνας σε χαιρετά!');
-  sfx.win();setTimeout(()=>speak('Μπράβο Γιώργο!',.6),600);
+  sfx.win();setTimeout(()=>playVox('poseidon','Μπράβο Γιώργο!',.6),650);
   await wait(D(3200));if(tok!==S.tok)return;
   bub.hidden=true;splash(0);sfx.splash();
   await anim(vis,[{transform:T(0,-h*.15),opacity:1},{transform:T(0,h*.9),opacity:1}],800,'ease-in');
@@ -480,8 +490,8 @@ async function visitor(tok){
   if(tok!==S.tok)return;
   show('<span class="msg">Όχι σκουπίδια και πλαστικά σε θάλασσες και ακτές!</span>','Ο γλάρος λέει:');
   tone(900,600,.15,'sawtooth',.06);tone(950,620,.18,'sawtooth',.06,.22);
-  setTimeout(()=>speak('Όχι σκουπίδια και πλαστικά σε θάλασσες και ακτές!',1.4),500);
-  await wait(D(4500));if(tok!==S.tok)return;
+  setTimeout(()=>playVox('seagull','Όχι σκουπίδια και πλαστικά σε θάλασσες και ακτές!',1.4),500);
+  await wait(D(5600));if(tok!==S.tok)return;
   bub.hidden=true;
   await anim(vis,[{transform:T(-W*.14,-H*.2,0),opacity:1},{transform:T(W*.6,-H*.6,-8),opacity:1}],1300,'ease-in');
  }
