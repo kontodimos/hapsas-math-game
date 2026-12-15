@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Ο Χάψας και τα ψαράκια</title>
-<meta name="claude:search" content="A Greek math game for children aged 6 and 7 with three levels that unlock one after another. Colourful fish poke their heads out of the sea with addition and subtraction puzzles; easy puzzles bring small fish, hard ones big royal fish worth more points. A right answer makes a cartoon shark leap up and gulp the fish, leaving a floating fish bone; a wrong answer lets it escape. Seascape with a diver, jellyfish, starfish and seahorses, cheerful music, big touch buttons.">
+<meta name="claude:search" content="A Greek math game for children aged 6 and 7 with three levels that unlock one after another. Colourful fish poke their heads out of the sea with addition and subtraction puzzles; easy puzzles bring small fish, hard ones big royal fish worth more points. A right answer makes a cartoon shark leap up and gulp the fish, leaving a floating fish bone; a wrong answer lets it escape. Every four correct answers a visitor appears: a waving Poseidon with his trident, a leaping dolphin or a seagull with a clean-sea message. Seascape with a diver, jellyfish, starfish and seahorses, cheerful music, big touch buttons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
@@ -109,7 +109,18 @@ header button.off{opacity:.55}
 #stars{display:flex;justify-content:center;gap:8px;margin:8px 0}
 #stars svg{width:clamp(50px,13vw,72px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(prefers-reduced-motion:reduce){.waves,.weed,.bb,.jf,.sh,.lg,.db,#fish.bob svg{animation:none}}
+#visit{left:50%;top:var(--wl);transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:2}
+#visit svg{display:block;width:100%;height:auto;overflow:visible}
+.wvh{transform-box:view-box;transform-origin:50px 124px;animation:wvh .5s ease-in-out infinite alternate}
+@keyframes wvh{from{transform:rotate(-18deg)}to{transform:rotate(12deg)}}
+.fp{transform-box:fill-box;transform-origin:100% 100%;animation:fp .3s ease-in-out infinite alternate}
+.fp2{transform-box:fill-box;transform-origin:0 100%;animation:fp2 .6s ease-in-out infinite alternate}
+@keyframes fp{from{transform:rotate(-22deg)}to{transform:rotate(20deg)}}
+@keyframes fp2{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+.hov{animation:hov 1s ease-in-out infinite}
+@keyframes hov{50%{transform:translateY(-8px)}}
+#q .msg{display:block;white-space:normal;font-size:clamp(18px,4vmin,30px);max-width:22ch;margin:auto}
+@media(prefers-reduced-motion:reduce){.waves,.weed,.bb,.jf,.sh,.lg,.db,.wvh,.fp,.fp2,.hov,#fish.bob svg{animation:none}}
 </style>
 </head>
 <body>
@@ -216,6 +227,7 @@ header button.off{opacity:.55}
   </svg></div>
   <div id="fish"></div>
   <div id="pred"><svg viewBox="0 0 320 180"><use href="#sp"/><use class="mo" href="#mo"/><use class="mc" href="#mc"/></svg></div>
+  <div id="visit"></div>
   <div class="front"></div>
   <svg class="deco jf" style="left:20%;top:67%;width:clamp(40px,8vw,70px)" viewBox="0 0 60 84"><use href="#jf"/></svg>
   <svg class="deco jf" style="left:68%;top:74%;width:clamp(30px,5.5vw,50px);animation-delay:-3s" viewBox="0 0 60 84"><use href="#jf"/></svg>
@@ -275,7 +287,7 @@ const reset=el=>el.getAnimations().forEach(a=>a.cancel());
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 let sfxOn=store.get('hapsas-mute','0')!=='1',musOn=store.get('hapsas-music','1')==='1',unl=Math.min(2,+store.get('hapsas-lv','0')||0);
-const S={lvl:0,n:0,score:0,pts:0,pts0:0,res:[],on:false,busy:true,tok:0,q:null,opts:[],last:'',sp:null,cd:null};
+const S={lvl:0,n:0,score:0,pts:0,corr:0,pts0:0,res:[],on:false,busy:true,tok:0,q:null,opts:[],last:'',sp:null,cd:null};
 
 /* ---------- puzzles: per level, per difficulty (0 easy, 1 medium, 2 hard) ---------- */
 const M='−',X='×';
@@ -398,7 +410,83 @@ function diver(){
 }
 function show(html,line){say.textContent=line;qq.innerHTML=html;bub.hidden=false;bub.animate([{transform:'translateX(-50%) scale(.6)',opacity:0},{transform:'translateX(-50%) scale(1)',opacity:1}],{duration:D(260),easing:'cubic-bezier(.3,1.5,.5,1)'})}
 const full=()=>S.q.t.replace('?',`<b class="ans">${S.q.a}</b>`);
-const clean=()=>{stage.querySelectorAll('.bone').forEach(b=>b.remove());reset(fish);reset(pred);reset(pop);reset(ban);fish.classList.remove('bob');bub.hidden=true};
+const clean=()=>{stage.querySelectorAll('.bone').forEach(b=>b.remove());reset(fish);reset(pred);reset(pop);reset(ban);reset(vis);fish.classList.remove('bob');bub.hidden=true;duck(0);try{speechSynthesis.cancel()}catch(e){}};
+
+/* ---------- visitors: every 4 correct answers ---------- */
+const vis=$('visit');
+const VART={
+ pos:['0 0 160 200',`<path d="M128 24 L128 210" stroke="#e0a800" stroke-width="6" stroke-linecap="round"/><path d="M110 42 Q128 52 146 42 M112 42 L112 16 M128 42 L128 8 M144 42 L144 16" fill="none" stroke="#e0a800" stroke-width="5" stroke-linecap="round"/><path d="M106 18 L112 4 L118 18Z M122 10 L128 -4 L134 10Z M138 18 L144 4 L150 18Z" fill="#ffd23f"/>
+<path d="M36 210 Q36 122 80 110 Q124 122 124 210Z" fill="#1f8a8a"/><path d="M60 114 L112 196" stroke="#ffd23f" stroke-width="9"/>
+<path d="M108 124 Q120 118 128 110" stroke="#f2c29b" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="128" cy="108" r="9" fill="#f2c29b"/>
+<g class="wvh"><path d="M50 124 Q30 110 24 82" stroke="#f2c29b" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="24" cy="74" r="10" fill="#f2c29b"/></g>
+<circle cx="56" cy="66" r="13" fill="#fff"/><circle cx="104" cy="66" r="13" fill="#fff"/>
+<circle cx="80" cy="72" r="26" fill="#f2c29b"/>
+<path d="M54 78 Q56 124 80 134 Q104 124 106 78 Q94 94 80 92 Q66 94 54 78Z" fill="#fff"/>
+<path d="M64 88 Q80 78 96 88 Q80 94 64 88Z" fill="#f4f4f4" stroke="#d5dde5" stroke-width="1.5"/>
+<path d="M72 100 Q80 108 88 100" fill="none" stroke="#b3354a" stroke-width="3" stroke-linecap="round"/>
+<path d="M66 70 Q71 64 76 70 M84 70 Q89 64 94 70" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+<path d="M62 60 Q70 55 77 59 M83 59 Q90 55 98 60" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<circle cx="64" cy="80" r="4.5" fill="#ff8fa3" opacity=".6"/><circle cx="96" cy="80" r="4.5" fill="#ff8fa3" opacity=".6"/>
+<path d="M56 52 L58 30 L67 43 L74 24 L80 40 L86 24 L93 43 L102 30 L104 52Z" fill="#ffd23f" stroke="#c98a00" stroke-width="2" stroke-linejoin="round"/><circle cx="80" cy="44" r="3.5" fill="#3bb4ff"/>`],
+ dol:['0 0 160 90',`<path d="M16 52 L0 36 Q8 52 2 68Z" fill="#4f8fc2"/><path d="M70 28 Q78 6 94 6 Q86 16 90 26Z" fill="#4f8fc2"/>
+<path d="M12 52 Q40 20 100 24 Q130 26 146 40 Q154 46 142 49 Q122 52 104 56 Q60 66 30 60Z" fill="#6aa9d8"/>
+<path d="M40 58 Q80 56 128 50 Q92 64 40 60Z" fill="#dbeffa"/><ellipse cx="88" cy="32" rx="26" ry="5" fill="#fff" opacity=".3"/>
+<path d="M84 54 Q88 72 72 76 Q76 64 76 56Z" fill="#4f8fc2"/>
+<circle cx="122" cy="36" r="4.5" fill="#0c1b2b"/><circle cx="123.5" cy="34.5" r="1.5" fill="#fff"/>
+<path d="M144 46 Q132 50 120 46" fill="none" stroke="#2f5f86" stroke-width="2.5" stroke-linecap="round"/>`],
+ gul:['0 0 140 150',`<g class="hov"><path d="M62 112 L58 136 M78 112 L80 136 M50 138 L66 138 M72 138 L88 138" stroke="#ff8c1a" stroke-width="5" stroke-linecap="round"/>
+<g class="fp"><path d="M54 84 Q20 70 4 40 Q16 44 24 40 Q22 50 34 54 Q34 62 58 72Z" fill="#fff" stroke="#9fb3c8" stroke-width="2"/><path d="M4 40 Q16 44 24 40 Q22 50 12 50Z" fill="#5b6b7a"/></g>
+<ellipse cx="68" cy="90" rx="34" ry="28" fill="#fff" stroke="#9fb3c8" stroke-width="2"/>
+<path d="M74 72 Q78 58 84 50" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+<circle cx="88" cy="42" r="20" fill="#fff" stroke="#9fb3c8" stroke-width="2"/>
+<path d="M104 40 Q124 40 134 48 Q122 52 104 54Z" fill="#ff8c1a"/><path d="M106 50 Q120 52 130 50 Q120 58 106 56Z" fill="#e0620d"/>
+<ellipse cx="94" cy="36" rx="7" ry="9" fill="#fff" stroke="#0c1b2b" stroke-width="1.5"/><circle cx="96" cy="37" r="3.5" fill="#0c1b2b"/><circle cx="97" cy="35.5" r="1.2" fill="#fff"/>
+<path d="M85 25 Q94 20 103 27" stroke="#0c1b2b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<g class="fp2"><path d="M74 86 Q96 76 104 58 Q114 56 111 68 Q104 88 82 98Z" fill="#fff" stroke="#9fb3c8" stroke-width="2"/></g></g>`]
+};
+const VW={pos:'clamp(120px,30vmin,220px)',dol:'clamp(130px,30vmin,230px)',gul:'clamp(100px,24vmin,170px)'};
+let bag=[];
+const nextVis=()=>{if(!bag.length)bag=['pos','dol','gul'].sort(()=>Math.random()-.5);return bag.pop()};
+function speak(t,pitch){
+ if(!sfxOn||!('speechSynthesis' in window))return;
+ try{const v=speechSynthesis.getVoices().find(v=>/^el/i.test(v.lang));if(!v)return;const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.pitch=pitch;u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+try{speechSynthesis.getVoices()}catch(e){}
+const duck=on=>{try{if(mg)mg.gain.setTargetAtTime(on?.015:.06,ac.currentTime,.2)}catch(e){}};
+const dolSound=()=>{for(let i=0;i<6;i++)noise(.02,.25,i*.07,7000);tone(1800,3400,.25,'sine',.1,.5);tone(3400,1600,.3,'sine',.1,.78);tone(2000,3800,.2,'sine',.1,1.1);for(let i=0;i<5;i++)noise(.02,.25,1.4+i*.06,7000)};
+async function visitor(tok){
+ const v=nextVis(),W=stage.clientWidth,H=stage.clientHeight;
+ const[vb,inner]=VART[v];vis.innerHTML=`<svg viewBox="${vb}">${inner}</svg>`;vis.style.width=VW[v];
+ reset(vis);bub.hidden=true;duck(1);
+ const w=vis.offsetWidth,h=vis.offsetHeight;
+ if(v==='pos'){
+  splash(0);sfx.splash();
+  await anim(vis,[{transform:T(0,h*.9),opacity:1},{transform:T(0,-h*.22),opacity:1,offset:.75},{transform:T(0,-h*.15),opacity:1}],1000,'cubic-bezier(.3,.7,.4,1)');
+  if(tok!==S.tok)return;
+  show('<span class="msg" style="font-size:1.3em">Μπράβο Γιώργο!</span>','Ο Ποσειδώνας σε χαιρετά!');
+  sfx.win();setTimeout(()=>speak('Μπράβο Γιώργο!',.6),600);
+  await wait(D(3200));if(tok!==S.tok)return;
+  bub.hidden=true;splash(0);sfx.splash();
+  await anim(vis,[{transform:T(0,-h*.15),opacity:1},{transform:T(0,h*.9),opacity:1}],800,'ease-in');
+ }else if(v==='dol'){
+  show('<span class="msg" style="font-size:1.3em">Ιιιι! Κλικ-κλικ!</span>','Το δελφίνι σε χαιρετά!');
+  splash(-W*.32);dolSound();
+  const p=anim(vis,[{transform:T(-W*.45,H*.25,-40),opacity:1},{transform:T(-W*.15,-H*.24,-14),opacity:1,offset:.35},{transform:T(W*.15,-H*.26,14),opacity:1,offset:.65},{transform:T(W*.45,H*.25,42),opacity:1}],2800,'linear');
+  setTimeout(()=>{if(tok===S.tok){splash(W*.32);sfx.splash()}},D(2500));
+  await p;if(tok!==S.tok)return;
+  await wait(D(700));
+ }else{
+  await anim(vis,[{transform:T(-W*.6,-H*.55,-10),opacity:1},{transform:T(-W*.14,-H*.2,0),opacity:1}],1300,'ease-out');
+  if(tok!==S.tok)return;
+  show('<span class="msg">Όχι σκουπίδια και πλαστικά σε θάλασσες και ακτές!</span>','Ο γλάρος λέει:');
+  tone(900,600,.15,'sawtooth',.06);tone(950,620,.18,'sawtooth',.06,.22);
+  setTimeout(()=>speak('Όχι σκουπίδια και πλαστικά σε θάλασσες και ακτές!',1.4),500);
+  await wait(D(4500));if(tok!==S.tok)return;
+  bub.hidden=true;
+  await anim(vis,[{transform:T(-W*.14,-H*.2,0),opacity:1},{transform:T(W*.6,-H*.6,-8),opacity:1}],1300,'ease-in');
+ }
+ reset(vis);bub.hidden=true;duck(0);
+}
 
 /* ---------- game flow ---------- */
 async function intro(){
@@ -461,6 +549,7 @@ async function answer(i){
   await anim(fish,[{transform:T(0,y,-72),opacity:1},{transform:T(0,fw*.6,-55),opacity:1,offset:.25},{transform:T(W*.15,H*.22,-8),opacity:1,offset:.55},{transform:T(W*.7,H*.25,0),opacity:1}],1400);
  }
  if(tok!==S.tok)return;
+ if(ok&&++S.corr%4===0){await wait(500);if(tok!==S.tok)return;await visitor(tok);if(tok!==S.tok)return;}
  await wait(ok?1000:1600);
  if(tok!==S.tok)return;
  next();
@@ -494,12 +583,12 @@ function levelEnd(){
 }
 
 function startLevel(l){clearCd();audio();musicStart();clean();S.lvl=l;S.n=0;S.score=0;S.res=[];S.pts0=S.pts;S.on=true;S.last='';menu.hidden=true;end.hidden=true;$('lvn').textContent=LV[l];drawDots();intro()}
-function newGame(l){S.pts=0;startLevel(l)}
+function newGame(l){S.pts=0;S.corr=0;startLevel(l)}
 function renderMenu(){
  $('lv').innerHTML=LV.map((n,l)=>`<button id="l${l}"${l>unl?' disabled':''}><b>${n}</b><span>${l>unl?'Κλειδωμένο · πέρασε πρώτα το '+LV[l-1]:DESC[l]}</span></button>`).join('');
  LV.forEach((_,l)=>$('l'+l).addEventListener('click',()=>newGame(l)));
 }
-function toMenu(){clearCd();S.tok++;S.on=false;S.busy=true;clean();end.hidden=true;menu.hidden=false;btns.forEach(b=>{b.textContent='?';b.className='';b.disabled=true});S.res=[];S.n=0;S.score=0;S.pts=0;$('lvn').textContent='';renderMenu();drawDots()}
+function toMenu(){clearCd();S.tok++;S.on=false;S.busy=true;clean();end.hidden=true;menu.hidden=false;btns.forEach(b=>{b.textContent='?';b.className='';b.disabled=true});S.res=[];S.n=0;S.score=0;S.pts=0;S.corr=0;$('lvn').textContent='';renderMenu();drawDots()}
 
 $('show').innerHTML=[SP[0][0],SP[0][3],SP[1][3],SP[1][5],SP[1][1],SP[2][1],SP[2][0]].map((s,i)=>fishSVG(s,`width:${[36,40,52,50,56,74,74][i]}px`)).join('')+`<svg viewBox="0 0 320 180" style="width:min(150px,36vw)"><use href="#sp"/><use href="#mo"/></svg>`;
 btns.forEach((b,i)=>b.addEventListener('click',()=>answer(i)));
@@ -513,10 +602,10 @@ document.addEventListener('keydown',e=>{const k='1234'.indexOf(e.key);if(k>=0)an
 setTimeout(diver,5000);
 
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>({lvl:S.lvl,n:S.n,score:S.score,pts:S.pts,pts0:S.pts0,res:S.res,on:S.on}));
+if(hot&&hot.snapshot)hot.snapshot(()=>({lvl:S.lvl,n:S.n,score:S.score,pts:S.pts,pts0:S.pts0,corr:S.corr,res:S.res,on:S.on}));
 function boot(d){
  renderMenu();
- if(d&&d.on&&d.n<N){Object.assign(S,{lvl:d.lvl,n:d.n,score:d.score,pts:d.pts||0,pts0:d.pts0||0,res:d.res||[],on:true});menu.hidden=true;$('lvn').textContent=LV[S.lvl];next()}
+ if(d&&d.on&&d.n<N){Object.assign(S,{lvl:d.lvl,n:d.n,score:d.score,pts:d.pts||0,pts0:d.pts0||0,corr:d.corr||0,res:d.res||[],on:true});menu.hidden=true;$('lvn').textContent=LV[S.lvl];next()}
  else drawDots();
 }
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
