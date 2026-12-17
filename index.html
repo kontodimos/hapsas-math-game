@@ -565,8 +565,8 @@ async function visitor(tok){
   splash(0);sfx.splash();
   await anim(vis,[{transform:T(0,h*.9),opacity:1},{transform:T(0,-h*.22),opacity:1,offset:.75},{transform:T(0,-h*.15),opacity:1}],1000,'cubic-bezier(.3,.7,.4,1)');
   if(tok!==S.tok)return;
-  show('<span class="msg" style="font-size:1.3em">Μπράβο Γιώργο!</span>','Ο Ποσειδώνας σε χαιρετά!');
-  sfx.win();setTimeout(()=>playVox('poseidon','Μπράβο Γιώργο!',.6),650);
+  show('<span class="msg" style="font-size:1.3em">Μπράβο φίλε!</span>','Ο Ποσειδώνας σε χαιρετά!');
+  sfx.win();setTimeout(()=>playVox('poseidon','Μπράβο φίλε!',.6),650);
   await wait(D(3200));if(tok!==S.tok)return;
   bub.hidden=true;splash(0);sfx.splash();
   await anim(vis,[{transform:T(0,-h*.15),opacity:1},{transform:T(0,h*.9),opacity:1}],800,'ease-in');
