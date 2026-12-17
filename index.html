@@ -345,10 +345,10 @@ const G=[
 ];
 const DIF=[[1,2,-1,-2,3],[1,2,-1,-2,3,-3,10],[1,2,-1,-2,10,-10,5,-5]];
 // how a puzzle is read out loud
-const spk=t=>t.replace(/−/g,' μείον ').replace(/\+/g,' συν ').replace(/×/g,' επί ').replace(/=/g,' ίσον ').replace(/\?/g,' πόσο;').replace(/X/g,' χί ');
+const spk=t=>t.replace(/−/g,' μείον ').replace(/\+/g,' συν ').replace(/×/g,' επί ').replace(/=/g,' ίσον ').replace(/\?/g,' πόσο;').replace(/X/g,' χη ');
 function arith(k){
  const r=pick(G[S.lvl][k])(),hx=!!r[2],t=hx?r[0].replace('?','X'):r[0]+' = ?',m=hx?'X':'?';
- return{key:r[0],a:r[1],html:t.replace(m,`<b class="qm">${m}</b>`),full:t.replace(m,`<b class="ans">${r[1]}</b>`),say:spk(t)+(hx?' Πόσο είναι το χί;':'')};
+ return{key:r[0],a:r[1],html:t.replace(m,`<b class="qm">${m}</b>`),full:t.replace(m,`<b class="ans">${r[1]}</b>`),say:spk(t)+(hx?' Πόσο είναι το χη;':'')};
 }
 
 /* ---------- geometry puzzles ---------- */
