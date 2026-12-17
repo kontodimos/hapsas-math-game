@@ -113,7 +113,9 @@ header button.off{opacity:.55}
 #say.again{color:#e03131;font-size:clamp(18px,3.4vmin,26px)}
 #q .gq{display:block;white-space:normal;font-size:clamp(17px,3.6vmin,26px);max-width:24ch;margin:2px auto}
 #q .gs{display:block;height:auto;margin:4px auto 0;max-height:clamp(64px,15vmin,96px)}
-.pad button.wd{font-size:clamp(18px,3.8vmin,26px)}
+#q .gl{display:flex;align-items:center;justify-content:center;gap:.25em;margin-top:2px}
+#q svg.ic{height:.9em;width:auto}#q svg.big{height:1.5em;width:auto}
+.pad button.ic svg{height:clamp(36px,7vmin,54px);width:auto;display:block;margin:auto}
 #rep{position:absolute;top:-14px;right:-6px;width:44px;height:44px;border-radius:50%;border:0;background:#ffd23f;color:#0c2a43;display:grid;place-items:center;box-shadow:0 3px 0 #d9a400}
 #rep svg{width:22px;height:22px}
 #intro{position:fixed;inset:0;z-index:30;display:grid;align-content:end;justify-items:center;gap:12px;padding:24px 16px calc(28px + env(safe-area-inset-bottom));background:#0b3a63 url(img/intro.jpg) center/cover no-repeat;text-align:center;color:#fff}
@@ -353,7 +355,6 @@ function arith(k){
 /* ---------- geometry puzzles ---------- */
 const SIDES={'τρίγωνο':3,'τετράγωνο':4,'ορθογώνιο':4,'πεντάγωνο':5,'εξάγωνο':6};
 const NAMES=['κύκλος','τρίγωνο','τετράγωνο','ορθογώνιο','πεντάγωνο','εξάγωνο'];
-const PLUR={'τρίγωνο':'Πόσα τρίγωνα','τετράγωνο':'Πόσα τετράγωνα','κύκλος':'Πόσους κύκλους'};
 const COL=['#ff6b6b','#4dabf7','#fcc419','#51cf66','#b197fc','#ff922b'];
 const cap=s=>typeof s==='string'?s[0].toUpperCase()+s.slice(1):s;
 function shp(kd,x,y,r,f){
@@ -364,18 +365,28 @@ function shp(kd,x,y,r,f){
  const n=SIDES[kd],p=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;p.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)+(n===3?r*.2:0)).toFixed(1))}
  return`<polygon points="${p.join(' ')}" ${st}/>`;
 }
-function pic(list,lab){const w=list.length*80;return`<svg class="gs" viewBox="0 0 ${w} 80" style="width:min(78vw,${Math.max(110,w*.95)}px)">${list.map((kd,i)=>shp(kd,40+i*80,40,list.length>4?26:30,COL[i%6])).join('')}${lab||''}</svg>`}
-const gq=(text,svg,a,o)=>({key:text+a+svg.length,a,opts:o,html:`<span class="gq">${text}</span>${svg}`,full:`<span class="gq">${text}</span>${svg}<span class="gq">Απάντηση: <b class="ans">${cap(a)}</b></span>`,say:text});
-function nameQ(pool){const kd=pick(pool),o=[kd,...NAMES.filter(n=>n!==kd).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);return gq('Τι σχήμα είναι αυτό;',pic([kd]),kd,o)}
-function sidesQ(pool){const kd=pick(pool),wd=pick(['πλευρές','γωνίες']);return gq(`Πόσες ${wd} έχει το ${kd};`,pic([kd]),SIDES[kd])}
-function countQ(n){const tg=pick(Object.keys(PLUR)),c=R(1,Math.min(4,n-2)),others=NAMES.filter(x=>x!==tg),l=[...Array(c).fill(tg),...Array.from({length:n-c},()=>pick(others))].sort(()=>Math.random()-.5);return gq(`${PLUR[tg]} βλέπεις;`,pic(l),c)}
-function sumQ(){const a=pick(Object.keys(SIDES)),b=pick(Object.keys(SIDES));return gq('Πόσες πλευρές έχουν μαζί;',pic([a,b]),SIDES[a]+SIDES[b])}
-function perQ(){if(Math.random()<.5){const s=R(2,5);return gq(`Το τετράγωνο έχει πλευρά ${s} εκ. Πόση είναι η περίμετρος;`,`<svg class="gs" viewBox="0 0 120 80" style="width:110px">${shp('τετράγωνο',60,40,30,COL[1])}<text x="60" y="8" text-anchor="middle" font-size="13" font-weight="700" fill="#0c2a43">${s} εκ.</text></svg>`,4*s)}
- const a=R(3,6),b=R(1,a-1);return gq(`Το ορθογώνιο έχει πλευρές ${a} εκ. και ${b} εκ. Πόση είναι η περίμετρος;`,`<svg class="gs" viewBox="0 0 120 80" style="width:120px">${shp('ορθογώνιο',60,42,30,COL[3])}<text x="60" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#0c2a43">${a} εκ.</text><text x="108" y="46" font-size="13" font-weight="700" fill="#0c2a43">${b}</text></svg>`,2*(a+b))}
+// picture-only geometry: nothing to read on screen, the voice asks the question
+const KC={'κύκλος':'#ff6b6b','τρίγωνο':'#4dabf7','τετράγωνο':'#fcc419','ορθογώνιο':'#51cf66','πεντάγωνο':'#b197fc','εξάγωνο':'#ff922b'};
+const icon=(kd,c='ic')=>`<svg class="${c}" viewBox="0 0 80 80">${shp(kd,40,40,30,KC[kd])}</svg>`;
+const QB='<b class="qm">?</b>';
+const rnd=()=>Math.random()-.5;
+function pic(list){const w=list.length*80;return`<svg class="gs" viewBox="0 0 ${w} 80" style="width:min(80vw,${Math.max(110,w*.95)}px)">${list.map((kd,i)=>kd?shp(kd,40+i*80,40,list.length>4?26:30,KC[kd]):`<rect x="${i*80+12}" y="12" width="56" height="56" rx="12" fill="#ffe8a3" stroke="#e8590c" stroke-width="3" stroke-dasharray="6 5"/><text x="${40+i*80}" y="54" text-anchor="middle" font-size="40" font-weight="700" fill="#e8590c">?</text>`).join('')}</svg>`}
+const gq=(key,html,full,say,a,o)=>({key,a,opts:o,html,full,say});
+const PLUR={'τρίγωνο':'Πόσα τρίγωνα','τετράγωνο':'Πόσα τετράγωνα','κύκλος':'Πόσους κύκλους','πεντάγωνο':'Πόσα πεντάγωνα','εξάγωνο':'Πόσα εξάγωνα'};
+// find the same shape
+function matchQ(pool){const kd=pick(pool),o=[kd,...NAMES.filter(n=>n!==kd).sort(rnd).slice(0,3)].sort(rnd);
+ return gq('m'+kd,`<span class="gl">${icon(kd,'big')} = ${QB}</span>`,`<span class="gl">${icon(kd,'big')} = ${icon(kd,'big')}</span>`,'Βρες το ίδιο σχήμα!',kd,o)}
+// how many of this shape
+function countQ(n,pool){const tg=pick(pool),c=R(1,Math.min(4,n-2)),others=NAMES.filter(x=>x!==tg),l=[...Array(c).fill(tg),...Array.from({length:n-c},()=>pick(others))].sort(rnd),p=pic(l);
+ return gq('c'+l.join(),`${p}<span class="gl">${icon(tg)} = ${QB}</span>`,`${p}<span class="gl">${icon(tg)} = <b class="ans">${c}</b></span>`,`${PLUR[tg]} βλέπεις;`,c)}
+// what comes next in the pattern
+function patQ(unit,len){const ks=NAMES.slice().sort(rnd),u=unit.map(i=>ks[i]),seq=[];while(seq.length<len)seq.push(u[seq.length%u.length]);
+ const a=u[len%u.length],o=[...new Set([a,...u,...NAMES.filter(n=>!u.includes(n)).sort(rnd)])].slice(0,4).sort(rnd);
+ return gq('p'+seq.join(),pic([...seq,null]),pic([...seq,a]),'Ποιο σχήμα έρχεται μετά;',a,o)}
 const GEO=[
- [[()=>nameQ(['κύκλος','τρίγωνο','τετράγωνο'])],[()=>sidesQ(['τρίγωνο','τετράγωνο'])],[()=>countQ(5)]],
- [[()=>nameQ(['κύκλος','τρίγωνο','τετράγωνο','ορθογώνιο']),()=>sidesQ(['τρίγωνο','τετράγωνο','ορθογώνιο'])],[()=>sidesQ(['πεντάγωνο','εξάγωνο']),()=>countQ(6)],[()=>sumQ()]],
- [[()=>nameQ(NAMES),()=>sidesQ(Object.keys(SIDES))],[()=>countQ(7),()=>sumQ()],[()=>perQ()]]
+ [[()=>matchQ(['κύκλος','τρίγωνο','τετράγωνο'])],[()=>countQ(5,['κύκλος','τρίγωνο','τετράγωνο'])],[()=>patQ([0,1],4)]],
+ [[()=>matchQ(NAMES)],[()=>countQ(6,Object.keys(PLUR)),()=>patQ([0,1],5)],[()=>patQ([0,1,2],5),()=>patQ([0,0,1],5)]],
+ [[()=>matchQ(NAMES),()=>patQ([0,1],5)],[()=>countQ(7,Object.keys(PLUR)),()=>patQ([0,1,2],5)],[()=>patQ([0,0,1],6),()=>patQ([0,1,1,2],6)]]
 ];
 function gen(){const w=Math.random(),k=w<.4?0:w<.75?1:2;let q,c=0;do{q=Math.random()<.25?pick(GEO[S.lvl][k])():arith(k)}while(q.key===S.last&&c++<9);S.last=q.key;q.k=k;return q}
 function opts(a){const s=new Set([a]);let k=0;while(s.size<4&&k++<60){const v=a+pick(DIF[S.lvl]);if(v>=0)s.add(v)}let x=a+1;while(s.size<4)s.add(x++);return[...s].sort(()=>Math.random()-.5)}
@@ -578,7 +589,7 @@ async function next(){
  const tok=++S.tok;
  if(S.n>=N)return levelEnd();
  S.busy=true;S.q=gen();S.opts=S.q.opts||opts(S.q.a);S.wrong=false;
- btns.forEach((b,i)=>{b.textContent=cap(S.opts[i]);b.className=typeof S.opts[i]==='string'?'wd':'';b.disabled=true});
+ btns.forEach((b,i)=>{const o=S.opts[i],sh=typeof o==='string';if(sh){b.innerHTML=icon(o);b.setAttribute('aria-label',o)}else{b.textContent=o;b.removeAttribute('aria-label')}b.className=sh?'ic':'';b.disabled=true});
  bub.hidden=true;drawDots();
  reset(fish);reset(pred);pred.classList.remove('shut');fish.classList.remove('bob');
  const k=S.q.k,sp=pickSp(k);
