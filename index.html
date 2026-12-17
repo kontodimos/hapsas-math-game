@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Ο Χάψας και τα ψαράκια</title>
-<meta name="claude:search" content="A Greek math game for children aged 6 and 7 with three levels that unlock one after another. Colourful fish poke their heads out of the sea with addition and subtraction puzzles; easy puzzles bring small fish, hard ones big royal fish worth more points. A right answer makes a cartoon shark leap up and gulp the fish, leaving a floating fish bone; a wrong answer lets it escape. Every four correct answers a visitor appears: a waving Poseidon with his trident, a leaping dolphin or a seagull with a clean-sea message. Seascape with a diver, jellyfish, starfish and seahorses, cheerful music, big touch buttons.">
+<meta name="claude:search" content="A Greek math game for children aged 6 and 7 with three levels that unlock one after another. Colourful fish poke their heads out of the sea with addition, subtraction and shape puzzles read aloud in Greek, with X for the unknown number and a second try after a wrong answer; easy puzzles bring small fish, hard ones big royal fish worth more points. A right answer makes a cartoon shark leap up and gulp the fish, leaving a floating fish bone; a wrong answer lets it escape. Every four correct answers a visitor appears: a waving Poseidon with his trident, a leaping dolphin or a seagull with a clean-sea message. Seascape with a diver, jellyfish, starfish and seahorses, cheerful music, big touch buttons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
@@ -76,7 +76,7 @@ header button.off{opacity:.55}
 #pop{z-index:4;font-weight:700;font-size:clamp(40px,11vmin,84px);color:#ff5d73;-webkit-text-stroke:3px #fff;paint-order:stroke;white-space:nowrap}
 #banner{top:34%;z-index:5;font-weight:700;font-size:clamp(40px,10vmin,76px);color:#fff;-webkit-text-stroke:5px #0b3a63;paint-order:stroke;white-space:nowrap}
 .drop{z-index:4;width:12px;height:12px;border-radius:50% 50% 50% 0;background:#e6f7ff;pointer-events:none}
-#bubble{z-index:4;top:3%;left:50%;transform:translateX(-50%);background:#fff;color:#0c2a43;border-radius:26px;padding:8px 26px 12px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.12);max-width:calc(100% - 24px);width:max-content}
+#bubble{z-index:4;top:3%;left:50%;transform:translateX(-50%);background:#fff;color:#0c2a43;border-radius:26px;padding:10px 34px 12px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.12);max-width:calc(100% - 24px);width:max-content}
 #bubble::after{content:"";position:absolute;left:50%;bottom:-16px;margin-left:-14px;border:14px solid transparent;border-top:18px solid #fff;border-bottom:0}
 #say{margin:0;font-size:clamp(14px,2.4vmin,18px);font-weight:700;color:#e8590c}
 #q{margin:2px 0 0;font-size:clamp(32px,8vmin,62px);font-weight:700;line-height:1.1;white-space:nowrap}
@@ -109,6 +109,22 @@ header button.off{opacity:.55}
 #stars{display:flex;justify-content:center;gap:8px;margin:8px 0}
 #stars svg{width:clamp(50px,13vw,72px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#fish .m2{display:none}#fish.talk .m2{display:inline}#fish.talk .m1{display:none}
+#say.again{color:#e03131;font-size:clamp(18px,3.4vmin,26px)}
+#q .gq{display:block;white-space:normal;font-size:clamp(17px,3.6vmin,26px);max-width:24ch;margin:2px auto}
+#q .gs{display:block;height:auto;margin:4px auto 0;max-height:clamp(64px,15vmin,96px)}
+.pad button.wd{font-size:clamp(18px,3.8vmin,26px)}
+#rep{position:absolute;top:-14px;right:-6px;width:44px;height:44px;border-radius:50%;border:0;background:#ffd23f;color:#0c2a43;display:grid;place-items:center;box-shadow:0 3px 0 #d9a400}
+#rep svg{width:22px;height:22px}
+#intro{position:fixed;inset:0;z-index:30;display:grid;align-content:end;justify-items:center;gap:12px;padding:24px 16px calc(28px + env(safe-area-inset-bottom));background:#0b3a63 url(img/intro.jpg) center/cover no-repeat;text-align:center;color:#fff}
+#intro::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(4,30,60,.85));pointer-events:none}
+#intro>*{position:relative}
+#intro h1{margin:0;font-size:clamp(34px,7vw,64px);line-height:1.05;-webkit-text-stroke:2px #0b3a63;paint-order:stroke}
+#start{border:0;border-radius:22px;min-height:64px;padding:12px 44px;background:#ffd23f;color:#0c2a43;font-size:28px;font-weight:700;box-shadow:0 6px 0 #d9a400}
+#lion{position:relative;width:min(320px,78vw);margin:2px auto 0;animation:hov 1.6s ease-in-out infinite}
+#lion svg{display:block;width:100%;height:auto;overflow:visible}
+#lion img{position:absolute;left:50.7%;top:20.4%;width:38.7%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 42%;border:4px solid #fff;box-shadow:0 0 0 3px #d62828}
+#lcap{margin:0 0 4px;font-weight:700;color:#d62828}
 #visit{left:50%;top:var(--wl);transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:2}
 #visit svg{display:block;width:100%;height:auto;overflow:visible}
 .wvh{transform-box:view-box;transform-origin:50px 124px;animation:wvh .5s ease-in-out infinite alternate}
@@ -239,7 +255,7 @@ header button.off{opacity:.55}
   <svg class="waves" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M0 10 Q12.5 0 25 10 T50 10 T75 10 T100 10 T125 10 T150 10 T175 10 T200 10 V20 H0Z" fill="var(--sea1)"/></svg>
   <div id="pop">ΧΑΜ!</div>
   <div id="banner"></div>
-  <div id="bubble" hidden><p id="say"></p><p id="q"></p></div>
+  <div id="bubble" hidden><button id="rep" aria-label="Άκου ξανά την ερώτηση"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button><p id="say"></p><p id="q"></p></div>
 
   <div id="menu" class="ov">
    <div class="card">
@@ -254,6 +270,8 @@ header button.off{opacity:.55}
   <div id="end" class="ov" hidden>
    <div class="card">
     <h2 id="et"></h2>
+    <div id="lion" hidden></div>
+    <p id="lcap" hidden>Ο Γιώργος έγινε λεοντόψαρο!</p>
     <div id="stars"></div>
     <p id="em"></p>
     <button id="go"></button>
@@ -266,6 +284,10 @@ header button.off{opacity:.55}
   <button id="a0" disabled>?</button><button id="a1" disabled>?</button><button id="a2" disabled>?</button><button id="a3" disabled>?</button>
  </section>
  <div id="live" class="sr" aria-live="polite"></div>
+</div>
+<div id="intro">
+ <h1>Ο Χάψας και τα ψαράκια</h1>
+ <button id="start">Πάμε!</button>
 </div>
 
 <script>
@@ -321,7 +343,41 @@ const G=[
    ()=>{const a=R(1,6)*10,c=R(a/10+1,9)*10;return[`${a} + ? = ${c}`,c-a,1]}]]
 ];
 const DIF=[[1,2,-1,-2,3],[1,2,-1,-2,3,-3,10],[1,2,-1,-2,10,-10,5,-5]];
-function gen(){const w=Math.random(),k=w<.4?0:w<.75?1:2;let q,c=0;do{q=pick(G[S.lvl][k])()}while(q[0]===S.last&&c++<9);S.last=q[0];return{t:q[2]?q[0]:q[0]+' = ?',a:q[1],k}}
+// how a puzzle is read out loud
+const spk=t=>t.replace(/−/g,' μείον ').replace(/\+/g,' συν ').replace(/×/g,' επί ').replace(/=/g,' ίσον ').replace(/\?/g,' πόσο;').replace(/X/g,' χι ');
+function arith(k){
+ const r=pick(G[S.lvl][k])(),hx=!!r[2],t=hx?r[0].replace('?','X'):r[0]+' = ?',m=hx?'X':'?';
+ return{key:r[0],a:r[1],html:t.replace(m,`<b class="qm">${m}</b>`),full:t.replace(m,`<b class="ans">${r[1]}</b>`),say:spk(t)+(hx?' Πόσο είναι το χι;':'')};
+}
+
+/* ---------- geometry puzzles ---------- */
+const SIDES={'τρίγωνο':3,'τετράγωνο':4,'ορθογώνιο':4,'πεντάγωνο':5,'εξάγωνο':6};
+const NAMES=['κύκλος','τρίγωνο','τετράγωνο','ορθογώνιο','πεντάγωνο','εξάγωνο'];
+const PLUR={'τρίγωνο':'Πόσα τρίγωνα','τετράγωνο':'Πόσα τετράγωνα','κύκλος':'Πόσους κύκλους'};
+const COL=['#ff6b6b','#4dabf7','#fcc419','#51cf66','#b197fc','#ff922b'];
+const cap=s=>typeof s==='string'?s[0].toUpperCase()+s.slice(1):s;
+function shp(kd,x,y,r,f){
+ const st=`fill="${f}" stroke="#0c2a43" stroke-width="2.5" stroke-linejoin="round"`;
+ if(kd==='κύκλος')return`<circle cx="${x}" cy="${y}" r="${r}" ${st}/>`;
+ if(kd==='τετράγωνο')return`<rect x="${x-r*.85}" y="${y-r*.85}" width="${r*1.7}" height="${r*1.7}" ${st}/>`;
+ if(kd==='ορθογώνιο')return`<rect x="${x-r*1.25}" y="${y-r*.7}" width="${r*2.5}" height="${r*1.4}" ${st}/>`;
+ const n=SIDES[kd],p=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;p.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)+(n===3?r*.2:0)).toFixed(1))}
+ return`<polygon points="${p.join(' ')}" ${st}/>`;
+}
+function pic(list,lab){const w=list.length*80;return`<svg class="gs" viewBox="0 0 ${w} 80" style="width:min(78vw,${Math.max(110,w*.95)}px)">${list.map((kd,i)=>shp(kd,40+i*80,40,list.length>4?26:30,COL[i%6])).join('')}${lab||''}</svg>`}
+const gq=(text,svg,a,o)=>({key:text+a+svg.length,a,opts:o,html:`<span class="gq">${text}</span>${svg}`,full:`<span class="gq">${text}</span>${svg}<span class="gq">Απάντηση: <b class="ans">${cap(a)}</b></span>`,say:text});
+function nameQ(pool){const kd=pick(pool),o=[kd,...NAMES.filter(n=>n!==kd).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);return gq('Τι σχήμα είναι αυτό;',pic([kd]),kd,o)}
+function sidesQ(pool){const kd=pick(pool),wd=pick(['πλευρές','γωνίες']);return gq(`Πόσες ${wd} έχει το ${kd};`,pic([kd]),SIDES[kd])}
+function countQ(n){const tg=pick(Object.keys(PLUR)),c=R(1,Math.min(4,n-2)),others=NAMES.filter(x=>x!==tg),l=[...Array(c).fill(tg),...Array.from({length:n-c},()=>pick(others))].sort(()=>Math.random()-.5);return gq(`${PLUR[tg]} βλέπεις;`,pic(l),c)}
+function sumQ(){const a=pick(Object.keys(SIDES)),b=pick(Object.keys(SIDES));return gq('Πόσες πλευρές έχουν μαζί;',pic([a,b]),SIDES[a]+SIDES[b])}
+function perQ(){if(Math.random()<.5){const s=R(2,5);return gq(`Το τετράγωνο έχει πλευρά ${s} εκ. Πόση είναι η περίμετρος;`,`<svg class="gs" viewBox="0 0 120 80" style="width:110px">${shp('τετράγωνο',60,40,30,COL[1])}<text x="60" y="8" text-anchor="middle" font-size="13" font-weight="700" fill="#0c2a43">${s} εκ.</text></svg>`,4*s)}
+ const a=R(3,6),b=R(1,a-1);return gq(`Το ορθογώνιο έχει πλευρές ${a} εκ. και ${b} εκ. Πόση είναι η περίμετρος;`,`<svg class="gs" viewBox="0 0 120 80" style="width:120px">${shp('ορθογώνιο',60,42,30,COL[3])}<text x="60" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#0c2a43">${a} εκ.</text><text x="108" y="46" font-size="13" font-weight="700" fill="#0c2a43">${b}</text></svg>`,2*(a+b))}
+const GEO=[
+ [[()=>nameQ(['κύκλος','τρίγωνο','τετράγωνο'])],[()=>sidesQ(['τρίγωνο','τετράγωνο'])],[()=>countQ(5)]],
+ [[()=>nameQ(['κύκλος','τρίγωνο','τετράγωνο','ορθογώνιο']),()=>sidesQ(['τρίγωνο','τετράγωνο','ορθογώνιο'])],[()=>sidesQ(['πεντάγωνο','εξάγωνο']),()=>countQ(6)],[()=>sumQ()]],
+ [[()=>nameQ(NAMES),()=>sidesQ(Object.keys(SIDES))],[()=>countQ(7),()=>sumQ()],[()=>perQ()]]
+];
+function gen(){const w=Math.random(),k=w<.4?0:w<.75?1:2;let q,c=0;do{q=Math.random()<.25?pick(GEO[S.lvl][k])():arith(k)}while(q.key===S.last&&c++<9);S.last=q.key;q.k=k;return q}
 function opts(a){const s=new Set([a]);let k=0;while(s.size<4&&k++<60){const v=a+pick(DIF[S.lvl]);if(v>=0)s.add(v)}let x=a+1;while(s.size<4)s.add(x++);return[...s].sort(()=>Math.random()-.5)}
 
 /* ---------- fish drawings ---------- */
@@ -331,12 +387,12 @@ const CROWN=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M
 const SPARK=`<path d="M150 20 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z M60 8 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5Z" fill="#fff"/>`;
 const BIGFINS=(t,ti,f)=>`<path d="M46 50 Q22 18 2 6 Q14 40 6 50 Q14 60 2 94 Q22 82 46 50Z" fill="${t}"/><path d="M44 50 Q28 30 14 22 Q20 42 14 50 Q20 58 14 78 Q28 70 44 50Z" fill="${ti}"/><path d="M58 26 Q68 -2 112 14 Q100 20 96 26Z" fill="${f}"/><path d="M70 72 Q80 100 106 90 Q95 82 92 72Z" fill="${f}"/>`;
 const ART={
- basic:c=>['0 0 120 80',`<path d="M28 40 L4 15 Q13 40 4 65Z" fill="${c.f}"/><path d="M46 17 Q62 0 82 15Z" fill="${c.f}"/><ellipse cx="64" cy="40" rx="42" ry="27" fill="${c.b}"/><path d="M30 48 Q64 72 104 48 Q64 60 30 48Z" fill="${c.l}"/><ellipse cx="62" cy="24" rx="22" ry="6" fill="#fff" opacity=".3"/>${c.sp?`<g fill="${c.sp}"><circle cx="48" cy="34" r="4"/><circle cx="60" cy="27" r="3"/><circle cx="42" cy="45" r="3"/><circle cx="72" cy="38" r="3.5"/></g>`:''}<path d="M58 45 Q70 60 52 61Z" fill="${c.f}"/>${eye(86,33,10)}<circle cx="88" cy="48" r="4.5" fill="#ff5d73" opacity=".5"/><path d="M98 46 Q103 52 108 44" fill="none" stroke="#0c1b2b" stroke-width="3" stroke-linecap="round"/>`],
- slim:c=>['0 0 120 80',`<path d="M32 40 L8 22 Q15 40 8 58Z" fill="${c.f}"/><path d="M56 24 Q66 14 78 23Z" fill="${c.f}"/><ellipse cx="68" cy="40" rx="38" ry="18" fill="${c.b}"/><ellipse cx="68" cy="32" rx="30" ry="7" fill="${c.l}" opacity=".8"/><path d="M36 42 Q68 36 104 41" fill="none" stroke="${c.f}" stroke-width="3" stroke-linecap="round"/><path d="M62 46 Q68 57 55 56Z" fill="${c.f}"/>${eye(89,36,8)}<path d="M99 46 Q102 49 106 44" fill="none" stroke="#0c1b2b" stroke-width="2.5" stroke-linecap="round"/>`],
- tall:c=>{const id='c'+(++uid),body='M30 50 Q50 10 80 20 Q104 32 108 50 Q104 68 80 80 Q50 90 30 50Z';return['0 0 120 100',`<clipPath id="${id}"><path d="${body}"/></clipPath><path d="M44 32 Q36 ${c.cr?-10:2} 70 4 Q66 20 74 26Z" fill="${c.f}"/><path d="M44 68 Q36 ${c.cr?110:98} 70 96 Q66 80 74 74Z" fill="${c.f}"/><path d="M32 50 L6 30 Q13 50 6 70Z" fill="${c.f}"/><path d="${body}" fill="${c.b}"/><g clip-path="url(#${id})" fill="${c.s}"><rect x="30" y="0" width="7" height="100"/><rect x="47" y="0" width="9" height="100"/><rect x="67" y="0" width="9" height="100"/></g><ellipse cx="76" cy="28" rx="16" ry="5" fill="#fff" opacity=".3"/>${eye(90,44,8)}<path d="M101 56 Q105 59 108 54" fill="none" stroke="#0c1b2b" stroke-width="2.5" stroke-linecap="round"/>${c.cr?CROWN(68,1,.8):''}`]},
- puffer:c=>{let sp='';for(let a=0;a<360;a+=24){const r=a*Math.PI/180,cx=Math.cos(r),sy=Math.sin(r),px=-sy*4,py=cx*4;sp+=`M${(58+cx*34+px).toFixed(1)} ${(50+sy*34+py).toFixed(1)} L${(58+cx*44).toFixed(1)} ${(50+sy*44).toFixed(1)} L${(58+cx*34-px).toFixed(1)} ${(50+sy*34-py).toFixed(1)}Z `}return['0 0 115 100',`<path d="${sp}" fill="${c.f}"/><path d="M24 50 L6 36 Q12 50 6 64Z" fill="${c.f}"/><circle cx="58" cy="50" r="34" fill="${c.b}"/><ellipse cx="60" cy="66" rx="26" ry="15" fill="${c.l}"/><g fill="${c.f}"><circle cx="44" cy="36" r="3"/><circle cx="54" cy="28" r="2.5"/><circle cx="40" cy="50" r="2.5"/></g><ellipse cx="52" cy="24" rx="14" ry="5" fill="#fff" opacity=".35"/><path d="M58 56 Q66 66 54 68Z" fill="${c.f}"/>${eye(76,42,11)}<circle cx="92" cy="58" r="3.5" fill="#7a1f2b"/>`]},
- king:()=>['0 0 160 100',`${BIGFINS('#a83fd0','#e08cf5','#a83fd0')}<ellipse cx="92" cy="50" rx="50" ry="30" fill="#ffc93c"/><path d="M48 58 Q92 90 140 58 Q92 72 48 58Z" fill="#f0a500"/><ellipse cx="90" cy="32" rx="30" ry="8" fill="#fff6b0" opacity=".7"/><path d="M66 40 q7 6 0 13 M80 34 q7 6 0 13 M80 52 q7 6 0 13 M94 43 q7 6 0 13" fill="none" stroke="#d88a00" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><path d="M96 58 Q108 74 90 76Z" fill="#a83fd0"/>${CROWN(104,3,1)}${eye(124,44,10)}<path d="M113 32 L135 35" stroke="#5a3a00" stroke-width="3" stroke-linecap="round"/><path d="M128 61 Q135 66 141 57" fill="none" stroke="#5a3a00" stroke-width="3" stroke-linecap="round"/>${SPARK}`],
- rainbow:()=>{const id='c'+(++uid),bands=['#ff4d6d','#ff9f1c','#ffd23f','#5ad66f','#3aa8ff','#8f6bff'].map((c,i)=>`<rect x="${40+i*17.5}" y="0" width="18" height="100" fill="${c}"/>`).join('');let sc='';[34,46,58].forEach((y,j)=>{for(let x=56+(j%2)*6;x<130;x+=12)sc+=`M${x} ${y} q5 5 0 10 `});return['0 0 160 100',`${BIGFINS('#ff6bd6','#ffc2ee','#7b6cff')}<clipPath id="${id}"><ellipse cx="92" cy="50" rx="50" ry="30"/></clipPath><g clip-path="url(#${id})">${bands}<path d="M42 64 Q92 92 142 64 L142 100 L42 100Z" fill="#000" opacity=".12"/><path d="${sc}" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/></g><ellipse cx="90" cy="32" rx="30" ry="7" fill="#fff" opacity=".45"/><path d="M96 58 Q108 74 90 76Z" fill="#7b6cff"/>${eye(124,44,10)}<path d="M126 60 Q133 66 140 58" fill="none" stroke="#2b1b4a" stroke-width="3" stroke-linecap="round"/>${SPARK}`]}
+ basic:c=>['0 0 120 80',`<path d="M28 40 L4 15 Q13 40 4 65Z" fill="${c.f}"/><path d="M46 17 Q62 0 82 15Z" fill="${c.f}"/><ellipse cx="64" cy="40" rx="42" ry="27" fill="${c.b}"/><path d="M30 48 Q64 72 104 48 Q64 60 30 48Z" fill="${c.l}"/><ellipse cx="62" cy="24" rx="22" ry="6" fill="#fff" opacity=".3"/>${c.sp?`<g fill="${c.sp}"><circle cx="48" cy="34" r="4"/><circle cx="60" cy="27" r="3"/><circle cx="42" cy="45" r="3"/><circle cx="72" cy="38" r="3.5"/></g>`:''}<path d="M58 45 Q70 60 52 61Z" fill="${c.f}"/>${eye(86,33,10)}<circle cx="88" cy="48" r="4.5" fill="#ff5d73" opacity=".5"/><g class="m1"><path d="M98 46 Q103 52 108 44" fill="none" stroke="#0c1b2b" stroke-width="3" stroke-linecap="round"/></g><ellipse class="m2" cx="103" cy="47" rx="5.5" ry="7.5" fill="#7a1f2b" stroke="#0c1b2b" stroke-width="1.5"/>`],
+ slim:c=>['0 0 120 80',`<path d="M32 40 L8 22 Q15 40 8 58Z" fill="${c.f}"/><path d="M56 24 Q66 14 78 23Z" fill="${c.f}"/><ellipse cx="68" cy="40" rx="38" ry="18" fill="${c.b}"/><ellipse cx="68" cy="32" rx="30" ry="7" fill="${c.l}" opacity=".8"/><path d="M36 42 Q68 36 104 41" fill="none" stroke="${c.f}" stroke-width="3" stroke-linecap="round"/><path d="M62 46 Q68 57 55 56Z" fill="${c.f}"/>${eye(89,36,8)}<g class="m1"><path d="M99 46 Q102 49 106 44" fill="none" stroke="#0c1b2b" stroke-width="2.5" stroke-linecap="round"/></g><ellipse class="m2" cx="102.5" cy="46.5" rx="4.5" ry="6" fill="#7a1f2b" stroke="#0c1b2b" stroke-width="1.5"/>`],
+ tall:c=>{const id='c'+(++uid),body='M30 50 Q50 10 80 20 Q104 32 108 50 Q104 68 80 80 Q50 90 30 50Z';return['0 0 120 100',`<clipPath id="${id}"><path d="${body}"/></clipPath><path d="M44 32 Q36 ${c.cr?-10:2} 70 4 Q66 20 74 26Z" fill="${c.f}"/><path d="M44 68 Q36 ${c.cr?110:98} 70 96 Q66 80 74 74Z" fill="${c.f}"/><path d="M32 50 L6 30 Q13 50 6 70Z" fill="${c.f}"/><path d="${body}" fill="${c.b}"/><g clip-path="url(#${id})" fill="${c.s}"><rect x="30" y="0" width="7" height="100"/><rect x="47" y="0" width="9" height="100"/><rect x="67" y="0" width="9" height="100"/></g><ellipse cx="76" cy="28" rx="16" ry="5" fill="#fff" opacity=".3"/>${eye(90,44,8)}<g class="m1"><path d="M101 56 Q105 59 108 54" fill="none" stroke="#0c1b2b" stroke-width="2.5" stroke-linecap="round"/></g><ellipse class="m2" cx="104.5" cy="56" rx="4.5" ry="6" fill="#7a1f2b" stroke="#0c1b2b" stroke-width="1.5"/>${c.cr?CROWN(68,1,.8):''}`]},
+ puffer:c=>{let sp='';for(let a=0;a<360;a+=24){const r=a*Math.PI/180,cx=Math.cos(r),sy=Math.sin(r),px=-sy*4,py=cx*4;sp+=`M${(58+cx*34+px).toFixed(1)} ${(50+sy*34+py).toFixed(1)} L${(58+cx*44).toFixed(1)} ${(50+sy*44).toFixed(1)} L${(58+cx*34-px).toFixed(1)} ${(50+sy*34-py).toFixed(1)}Z `}return['0 0 115 100',`<path d="${sp}" fill="${c.f}"/><path d="M24 50 L6 36 Q12 50 6 64Z" fill="${c.f}"/><circle cx="58" cy="50" r="34" fill="${c.b}"/><ellipse cx="60" cy="66" rx="26" ry="15" fill="${c.l}"/><g fill="${c.f}"><circle cx="44" cy="36" r="3"/><circle cx="54" cy="28" r="2.5"/><circle cx="40" cy="50" r="2.5"/></g><ellipse cx="52" cy="24" rx="14" ry="5" fill="#fff" opacity=".35"/><path d="M58 56 Q66 66 54 68Z" fill="${c.f}"/>${eye(76,42,11)}<g class="m1"><circle cx="92" cy="58" r="3.5" fill="#7a1f2b"/></g><ellipse class="m2" cx="92" cy="58" rx="6.5" ry="8" fill="#7a1f2b" stroke="#0c1b2b" stroke-width="1.5"/>`]},
+ king:()=>['0 0 160 100',`${BIGFINS('#a83fd0','#e08cf5','#a83fd0')}<ellipse cx="92" cy="50" rx="50" ry="30" fill="#ffc93c"/><path d="M48 58 Q92 90 140 58 Q92 72 48 58Z" fill="#f0a500"/><ellipse cx="90" cy="32" rx="30" ry="8" fill="#fff6b0" opacity=".7"/><path d="M66 40 q7 6 0 13 M80 34 q7 6 0 13 M80 52 q7 6 0 13 M94 43 q7 6 0 13" fill="none" stroke="#d88a00" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><path d="M96 58 Q108 74 90 76Z" fill="#a83fd0"/>${CROWN(104,3,1)}${eye(124,44,10)}<path d="M113 32 L135 35" stroke="#5a3a00" stroke-width="3" stroke-linecap="round"/><g class="m1"><path d="M128 61 Q135 66 141 57" fill="none" stroke="#5a3a00" stroke-width="3" stroke-linecap="round"/></g><ellipse class="m2" cx="135" cy="60" rx="6.5" ry="8.5" fill="#7a1f2b" stroke="#5a3a00" stroke-width="2"/>${SPARK}`],
+ rainbow:()=>{const id='c'+(++uid),bands=['#ff4d6d','#ff9f1c','#ffd23f','#5ad66f','#3aa8ff','#8f6bff'].map((c,i)=>`<rect x="${40+i*17.5}" y="0" width="18" height="100" fill="${c}"/>`).join('');let sc='';[34,46,58].forEach((y,j)=>{for(let x=56+(j%2)*6;x<130;x+=12)sc+=`M${x} ${y} q5 5 0 10 `});return['0 0 160 100',`${BIGFINS('#ff6bd6','#ffc2ee','#7b6cff')}<clipPath id="${id}"><ellipse cx="92" cy="50" rx="50" ry="30"/></clipPath><g clip-path="url(#${id})">${bands}<path d="M42 64 Q92 92 142 64 L142 100 L42 100Z" fill="#000" opacity=".12"/><path d="${sc}" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/></g><ellipse cx="90" cy="32" rx="30" ry="7" fill="#fff" opacity=".45"/><path d="M96 58 Q108 74 90 76Z" fill="#7b6cff"/>${eye(124,44,10)}<g class="m1"><path d="M126 60 Q133 66 140 58" fill="none" stroke="#2b1b4a" stroke-width="3" stroke-linecap="round"/></g><ellipse class="m2" cx="133" cy="61" rx="6.5" ry="8.5" fill="#7a1f2b" stroke="#2b1b4a" stroke-width="2"/>${SPARK}`]}
 };
 const SP=[
  [{a:'slim',c:{b:'#9cc8e6',l:'#e8f5fc',f:'#4a7fae'}},
@@ -412,8 +468,11 @@ function diver(){
  dv.classList.toggle('l',l);
  dv.animate([{transform:T(s,y),opacity:.9},{transform:T(s+(e-s)*.25,y-14),opacity:.9,offset:.25},{transform:T(s+(e-s)*.5,y+6),opacity:.9,offset:.5},{transform:T(s+(e-s)*.75,y-12),opacity:.9,offset:.75},{transform:T(e,y),opacity:.9}],{duration:R(16000,22000),easing:'linear'}).finished.then(()=>setTimeout(diver,R(10000,22000)),()=>{});
 }
-function show(html,line){say.textContent=line;qq.innerHTML=html;bub.hidden=false;bub.animate([{transform:'translateX(-50%) scale(.6)',opacity:0},{transform:'translateX(-50%) scale(1)',opacity:1}],{duration:D(260),easing:'cubic-bezier(.3,1.5,.5,1)'})}
-const full=()=>S.q.t.replace('?',`<b class="ans">${S.q.a}</b>`);
+// fish mouth flaps open and shut while it talks
+let talkT=null;
+function talk(ms){clearInterval(talkT);let n=0;talkT=setInterval(()=>{fish.classList.toggle('talk');if((n+=140)>=ms){clearInterval(talkT);fish.classList.remove('talk')}},140)}
+function show(html,line){say.textContent=line;say.classList.remove('again');qq.innerHTML=html;bub.hidden=false;bub.animate([{transform:'translateX(-50%) scale(.6)',opacity:0},{transform:'translateX(-50%) scale(1)',opacity:1}],{duration:D(260),easing:'cubic-bezier(.3,1.5,.5,1)'})}
+const full=()=>S.q.full;
 const clean=()=>{stage.querySelectorAll('.bone').forEach(b=>b.remove());reset(fish);reset(pred);reset(pop);reset(ban);reset(vis);fish.classList.remove('bob');bub.hidden=true;duck(0);try{speechSynthesis.cancel()}catch(e){}};
 
 /* ---------- visitors: every 4 correct answers ---------- */
@@ -454,6 +513,14 @@ const nextVis=()=>{if(!bag.length)bag=['pos','dol','gul'].sort(()=>Math.random()
 function speak(t,pitch){
  if(!sfxOn||!('speechSynthesis' in window))return;
  try{const v=speechSynthesis.getVoices().find(v=>/^el/i.test(v.lang)),u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.lang='el-GR';u.pitch=pitch;u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+// the puzzle reader: a female Greek voice from the phone (Melina on iPhone, Google on Android, Athina in Edge)
+function femaleVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^el/i.test(v.lang));return vs.find(v=>/melina|athina|female|γυναικ|google/i.test(v.name))||vs.find(v=>!/stefanos|nikos|male/i.test(v.name))||vs[0]||null}
+function sayQ(t,p){
+ if(!sfxOn||!('speechSynthesis' in window))return;
+ try{const v=femaleVoice(),u=new SpeechSynthesisUtterance(t),male=v&&/stefanos|nikos|male/i.test(v.name);
+  if(v)u.voice=v;u.lang='el-GR';u.pitch=Math.min(2,(p||1.1)*(male?1.4:1));u.rate=.9;
+  u.onstart=()=>duck(1);u.onend=()=>duck(0);speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
 }
 // recorded Greek voice files; the phone's own voice is the backup
 function playVox(k,t,pitch){
@@ -510,8 +577,8 @@ async function intro(){
 async function next(){
  const tok=++S.tok;
  if(S.n>=N)return levelEnd();
- S.busy=true;S.q=gen();S.opts=opts(S.q.a);
- btns.forEach((b,i)=>{b.textContent=S.opts[i];b.className='';b.disabled=true});
+ S.busy=true;S.q=gen();S.opts=S.q.opts||opts(S.q.a);S.wrong=false;
+ btns.forEach((b,i)=>{b.textContent=cap(S.opts[i]);b.className=typeof S.opts[i]==='string'?'wd':'';b.disabled=true});
  bub.hidden=true;drawDots();
  reset(fish);reset(pred);pred.classList.remove('shut');fish.classList.remove('bob');
  const k=S.q.k,sp=pickSp(k);
@@ -522,14 +589,24 @@ async function next(){
  await anim(fish,[{transform:T(0,fw*.9,-80),opacity:1},{transform:T(fw*.02,-fw*.2,-66),opacity:1,offset:.7},{transform:T(0,-fw*.1,-72),opacity:1}],900,'cubic-bezier(.3,.7,.4,1)');
  if(tok!==S.tok)return;
  fish.classList.add('bob');
- show(S.q.t.replace('?','<b class="qm">?</b>'),k===2?sp.n+'! '+pick(SAY[2]):pick(SAY[k]));
- live.textContent=S.q.t.replace('?','πόσο;');
+ show(S.q.html,k===2?sp.n+'! '+pick(SAY[2]):pick(SAY[k]));
+ live.textContent=S.q.say;sayQ(S.q.say);
  btns.forEach(b=>b.disabled=false);S.busy=false;
 }
 
 async function answer(i){
  if(S.busy||!S.on)return;
- S.busy=true;audio();
+ audio();
+ if(btns[i].disabled)return;
+ // first wrong answer: the fish says "try again" and the child gets one more go
+ if(S.opts[i]!==S.q.a&&!S.wrong){
+  S.wrong=true;btns[i].classList.add('no');btns[i].disabled=true;
+  say.textContent='Προσπάθησε ξανά!';say.classList.add('again');
+  tone(380,300,.25,'sine',.15);talk(1500);sayQ('Προσπάθησε ξανά!',1.5);
+  live.textContent='Προσπάθησε ξανά';
+  return;
+ }
+ S.busy=true;
  const tok=++S.tok,ok=S.opts[i]===S.q.a,pts=S.q.k+1;
  btns.forEach(b=>b.disabled=true);
  btns[i].classList.add(ok?'ok':'no');
@@ -565,12 +642,29 @@ async function answer(i){
  next();
 }
 
+// lionfish drawing; the child's photo sits in the round face
+function lionSVG(){
+ let sp='',mem='';const tip=i=>[100+i*14-28,6+(i%2)*14],base=i=>[100+i*14,68+Math.abs(i-4.5)*1.5];
+ for(let i=0;i<10;i++){const[b1,b2]=base(i),[t1,t2]=tip(i);sp+=`M${b1} ${b2} L${t1} ${t2} `;if(i<9){const[n1,n2]=base(i+1),[u1,u2]=tip(i+1);mem+=`M${b1} ${b2} L${t1} ${t2} L${u1} ${u2} L${n1} ${n2}Z `}}
+ const fan=(cx,cy,rx,ry,a0,a1)=>{let l='',p=`M${cx} ${cy}`;for(let a=a0;a<=a1;a+=10){const r=a*Math.PI/180,x=(cx+rx*Math.cos(r)).toFixed(1),y=(cy+ry*Math.sin(r)).toFixed(1);l+=`M${cx} ${cy} L${x} ${y} `;p+=` L${x} ${y}`}return[l,p+'Z']};
+ const[tl,tp]=fan(64,115,62,62,150,210),[pl,pp]=fan(150,150,85,72,95,165),id='lc'+(++uid);
+ let st='';for(let x=62;x<250;x+=22)st+=`<rect x="${x}" y="50" width="11" height="130" fill="#d62828"/>`;
+ return`<svg viewBox="0 0 300 230"><path d="${mem}" fill="#ffc9c9" opacity=".85"/><path d="${sp}" stroke="#c1121f" stroke-width="4" stroke-linecap="round"/><path d="${sp}" stroke="#fff" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="${tp}" fill="#ffc9c9"/><path d="${tl}" stroke="#c1121f" stroke-width="3" stroke-linecap="round"/>
+<clipPath id="${id}"><ellipse cx="150" cy="115" rx="95" ry="52"/></clipPath><ellipse cx="150" cy="115" rx="95" ry="52" fill="#fff1e6"/><g clip-path="url(#${id})">${st}</g>
+<path d="${pp}" fill="#ffc9c9" opacity=".9"/><path d="${pl}" stroke="#c1121f" stroke-width="3" stroke-linecap="round"/><path d="${pl}" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6"/>
+<circle cx="210" cy="105" r="58" fill="#ff9f1c"/>${eye(196,95,9)}${eye(226,95,9)}<path d="M200 125 Q211 134 222 125" fill="none" stroke="#0c1b2b" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+function showLion(on){
+ $('lion').hidden=$('lcap').hidden=!on;
+ $('lion').innerHTML=on?lionSVG()+'<img src="img/kid.jpg" alt="Το λεοντόψαρο" onerror="this.remove()">':'';
+}
 function stars(k){$('stars').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" fill="${i<k?'#ffd23f':'none'}" stroke="${i<k?'#e0a800':'#9fb3c8'}" stroke-width="1.5"><use href="#st"/></svg>`).join('')}
 function clearCd(){clearInterval(S.cd);S.cd=null}
 function levelEnd(){
  S.on=false;bub.hidden=true;drawDots();
  const s=S.score,pass=s>=PASS,k=s>=9?3:s>=7?2:pass?1:0,go=$('go');
- stars(k);
+ stars(k);showLion(pass);
  if(pass&&S.lvl<2){
   unl=Math.max(unl,S.lvl+1);store.set('hapsas-lv',unl);
   $('et').textContent=`Μπράβο! Πέρασες το ${LV[S.lvl]}!`;
@@ -604,6 +698,9 @@ $('show').innerHTML=[SP[0][0],SP[0][3],SP[1][3],SP[1][5],SP[1][1],SP[2][1],SP[2]
 btns.forEach((b,i)=>b.addEventListener('click',()=>answer(i)));
 $('go').addEventListener('click',()=>{clearCd();S.go&&S.go()});
 $('back').addEventListener('click',toMenu);
+$('rep').addEventListener('click',e=>{e.stopPropagation();audio();if(S.q&&S.on)sayQ(S.q.say)});
+$('start').addEventListener('click',()=>{audio();musicStart();$('intro').hidden=true;sayQ('Καλώς ήρθες! Πάμε να λύσουμε γρίφους!')});
+try{speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
 $('home').addEventListener('click',toMenu);
 const mb=$('mute'),mu=$('mus');mb.classList.toggle('off',!sfxOn);mu.classList.toggle('off',!musOn);
 mb.addEventListener('click',()=>{sfxOn=!sfxOn;mb.classList.toggle('off',!sfxOn);store.set('hapsas-mute',sfxOn?'0':'1');if(sfxOn){audio();tone(600,900,.12)}});
@@ -615,7 +712,7 @@ const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({lvl:S.lvl,n:S.n,score:S.score,pts:S.pts,pts0:S.pts0,corr:S.corr,res:S.res,on:S.on}));
 function boot(d){
  renderMenu();
- if(d&&d.on&&d.n<N){Object.assign(S,{lvl:d.lvl,n:d.n,score:d.score,pts:d.pts||0,pts0:d.pts0||0,corr:d.corr||0,res:d.res||[],on:true});menu.hidden=true;$('lvn').textContent=LV[S.lvl];next()}
+ if(d&&d.on&&d.n<N){Object.assign(S,{lvl:d.lvl,n:d.n,score:d.score,pts:d.pts||0,pts0:d.pts0||0,corr:d.corr||0,res:d.res||[],on:true});menu.hidden=true;$('intro').hidden=true;$('lvn').textContent=LV[S.lvl];next()}
  else drawDots();
 }
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
